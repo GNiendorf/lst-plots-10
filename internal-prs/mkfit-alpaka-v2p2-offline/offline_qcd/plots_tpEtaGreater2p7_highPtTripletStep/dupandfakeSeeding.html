@@ -1,0 +1,783 @@
+<html>
+ <body>
+  <table border="1">
+   <tr>
+    <td></td>
+    <td colspan="4">Fake rate</td>
+    <td></td>
+    <td colspan="4">Duplicate rate</td>
+    <td></td>
+    <td colspan="4">Pileup rate</td>
+   </tr>
+   <tr>
+    <td></td>
+    <td>A</td>
+    <td>B</td>
+    <td>C</td>
+    <td>D</td>
+    <td></td>
+    <td>A</td>
+    <td>B</td>
+    <td>C</td>
+    <td>D</td>
+    <td></td>
+    <td>A</td>
+    <td>B</td>
+    <td>C</td>
+    <td>D</td>
+   </tr>
+    <tr>
+     <td>BPix1+BPix2+BPix3+BPix4</td>
+     <td align="right">1</td>
+     <td align="right">1</td>
+     <td align="right">1</td>
+     <td align="right">1</td>
+    <td></td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+    <td></td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+    </tr>
+    <tr>
+     <td>BPix1+BPix2+BPix3+FPix1_pos</td>
+     <td align="right">1</td>
+     <td align="right">1</td>
+     <td align="right">1</td>
+     <td align="right">1</td>
+    <td></td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+    <td></td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+    </tr>
+    <tr>
+     <td>BPix1+BPix2+BPix3+FPix1_neg</td>
+     <td align="right">1</td>
+     <td align="right">1</td>
+     <td align="right">1</td>
+     <td align="right">1</td>
+    <td></td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+    <td></td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+    </tr>
+    <tr>
+     <td>BPix1+BPix2+FPix1_pos+FPix2_pos</td>
+     <td align="right">1</td>
+     <td align="right">1</td>
+     <td align="right">1</td>
+     <td align="right">1</td>
+    <td></td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+    <td></td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+    </tr>
+    <tr>
+     <td>BPix1+BPix2+FPix1_neg+FPix2_neg</td>
+     <td align="right">1</td>
+     <td align="right">1</td>
+     <td align="right">1</td>
+     <td align="right">1</td>
+    <td></td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+    <td></td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+    </tr>
+    <tr>
+     <td>BPix1+FPix1_pos+FPix2_pos+FPix3_pos</td>
+     <td align="right">0.9558</td>
+     <td align="right">0.9555</td>
+     <td align="right">0.9553</td>
+     <td align="right">0.955</td>
+    <td></td>
+     <td align="right">0.0001458</td>
+     <td align="right">0.0001459</td>
+     <td align="right">0.0001471</td>
+     <td align="right">0.0001473</td>
+    <td></td>
+     <td align="right">0.04381</td>
+     <td align="right">0.04412</td>
+     <td align="right">0.04421</td>
+     <td align="right">0.04461</td>
+    </tr>
+    <tr>
+     <td>BPix1+FPix1_neg+FPix2_neg+FPix3_neg</td>
+     <td align="right">0.959</td>
+     <td align="right">0.959</td>
+     <td align="right">0.9588</td>
+     <td align="right">0.9587</td>
+    <td></td>
+     <td align="right">0.0001426</td>
+     <td align="right">0.0001427</td>
+     <td align="right">0.0001433</td>
+     <td align="right">0.0001433</td>
+    <td></td>
+     <td align="right">0.0404</td>
+     <td align="right">0.04038</td>
+     <td align="right">0.04058</td>
+     <td align="right">0.04076</td>
+    </tr>
+    <tr>
+     <td>FPix1_pos+FPix2_pos+FPix3_pos+FPix4_pos</td>
+     <td align="right">0.8395</td>
+     <td align="right">0.8397</td>
+     <td align="right">0.8387</td>
+     <td align="right">0.8386</td>
+    <td></td>
+     <td align="right">0.0005381</td>
+     <td align="right">0.0005597</td>
+     <td align="right">0.0005633</td>
+     <td align="right">0.0005398</td>
+    <td></td>
+     <td align="right">0.1588</td>
+     <td align="right">0.1586</td>
+     <td align="right">0.1597</td>
+     <td align="right">0.1597</td>
+    </tr>
+    <tr>
+     <td>FPix1_neg+FPix2_neg+FPix3_neg+FPix4_neg</td>
+     <td align="right">0.8419</td>
+     <td align="right">0.8418</td>
+     <td align="right">0.8419</td>
+     <td align="right">0.8417</td>
+    <td></td>
+     <td align="right">0.0005862</td>
+     <td align="right">0.000586</td>
+     <td align="right">0.0005864</td>
+     <td align="right">0.0005866</td>
+    <td></td>
+     <td align="right">0.1562</td>
+     <td align="right">0.1563</td>
+     <td align="right">0.1562</td>
+     <td align="right">0.1564</td>
+    </tr>
+    <tr>
+     <td>FPix2_pos+FPix3_pos+FPix4_pos+FPix5_pos</td>
+     <td align="right">0.5821</td>
+     <td align="right">0.5825</td>
+     <td align="right">0.5821</td>
+     <td align="right">0.5821</td>
+    <td></td>
+     <td align="right">0.001012</td>
+     <td align="right">0.001037</td>
+     <td align="right">0.001012</td>
+     <td align="right">0.001012</td>
+    <td></td>
+     <td align="right">0.4129</td>
+     <td align="right">0.4127</td>
+     <td align="right">0.4129</td>
+     <td align="right">0.413</td>
+    </tr>
+    <tr>
+     <td>FPix2_neg+FPix3_neg+FPix4_neg+FPix5_neg</td>
+     <td align="right">0.5783</td>
+     <td align="right">0.5779</td>
+     <td align="right">0.5788</td>
+     <td align="right">0.5785</td>
+    <td></td>
+     <td align="right">0.001224</td>
+     <td align="right">0.001223</td>
+     <td align="right">0.001247</td>
+     <td align="right">0.00127</td>
+    <td></td>
+     <td align="right">0.4157</td>
+     <td align="right">0.4162</td>
+     <td align="right">0.4153</td>
+     <td align="right">0.4158</td>
+    </tr>
+    <tr>
+     <td>FPix3_pos+FPix4_pos+FPix5_pos+FPix6_pos</td>
+     <td align="right">0.3727</td>
+     <td align="right">0.3718</td>
+     <td align="right">0.3728</td>
+     <td align="right">0.373</td>
+    <td></td>
+     <td align="right">0.00184</td>
+     <td align="right">0.001841</td>
+     <td align="right">0.001839</td>
+     <td align="right">0.00184</td>
+    <td></td>
+     <td align="right">0.6181</td>
+     <td align="right">0.619</td>
+     <td align="right">0.6181</td>
+     <td align="right">0.6179</td>
+    </tr>
+    <tr>
+     <td>FPix3_neg+FPix4_neg+FPix5_neg+FPix6_neg</td>
+     <td align="right">0.3689</td>
+     <td align="right">0.3694</td>
+     <td align="right">0.3688</td>
+     <td align="right">0.3697</td>
+    <td></td>
+     <td align="right">0.002209</td>
+     <td align="right">0.002212</td>
+     <td align="right">0.002232</td>
+     <td align="right">0.002257</td>
+    <td></td>
+     <td align="right">0.6224</td>
+     <td align="right">0.6219</td>
+     <td align="right">0.6225</td>
+     <td align="right">0.6217</td>
+    </tr>
+    <tr>
+     <td>FPix4_pos+FPix5_pos+FPix6_pos+FPix7_pos</td>
+     <td align="right">0.07937</td>
+     <td align="right">0.0797</td>
+     <td align="right">0.07937</td>
+     <td align="right">0.07944</td>
+    <td></td>
+     <td align="right">0.002426</td>
+     <td align="right">0.002403</td>
+     <td align="right">0.002426</td>
+     <td align="right">0.002426</td>
+    <td></td>
+     <td align="right">0.9075</td>
+     <td align="right">0.9071</td>
+     <td align="right">0.9075</td>
+     <td align="right">0.9073</td>
+    </tr>
+    <tr>
+     <td>FPix4_neg+FPix5_neg+FPix6_neg+FPix7_neg</td>
+     <td align="right">0.08121</td>
+     <td align="right">0.08134</td>
+     <td align="right">0.08121</td>
+     <td align="right">0.08113</td>
+    <td></td>
+     <td align="right">0.002113</td>
+     <td align="right">0.002112</td>
+     <td align="right">0.002113</td>
+     <td align="right">0.002136</td>
+    <td></td>
+     <td align="right">0.9055</td>
+     <td align="right">0.9051</td>
+     <td align="right">0.9055</td>
+     <td align="right">0.9054</td>
+    </tr>
+    <tr>
+     <td>FPix5_pos+FPix6_pos+FPix7_pos+FPix8_pos</td>
+     <td align="right">0.004632</td>
+     <td align="right">0.004633</td>
+     <td align="right">0.004632</td>
+     <td align="right">0.004632</td>
+    <td></td>
+     <td align="right">0.001614</td>
+     <td align="right">0.001598</td>
+     <td align="right">0.001614</td>
+     <td align="right">0.001614</td>
+    <td></td>
+     <td align="right">0.9809</td>
+     <td align="right">0.9809</td>
+     <td align="right">0.9809</td>
+     <td align="right">0.9809</td>
+    </tr>
+    <tr>
+     <td>FPix5_neg+FPix6_neg+FPix7_neg+FPix8_neg</td>
+     <td align="right">0.004177</td>
+     <td align="right">0.004177</td>
+     <td align="right">0.004177</td>
+     <td align="right">0.004176</td>
+    <td></td>
+     <td align="right">0.001687</td>
+     <td align="right">0.001687</td>
+     <td align="right">0.001687</td>
+     <td align="right">0.001703</td>
+    <td></td>
+     <td align="right">0.982</td>
+     <td align="right">0.9821</td>
+     <td align="right">0.982</td>
+     <td align="right">0.982</td>
+    </tr>
+    <tr>
+     <td>BPix1+BPix2+BPix3</td>
+     <td align="right">1</td>
+     <td align="right">1</td>
+     <td align="right">1</td>
+     <td align="right">1</td>
+    <td></td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+    <td></td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+    </tr>
+    <tr>
+     <td>BPix2+BPix3+BPix4</td>
+     <td align="right">1</td>
+     <td align="right">1</td>
+     <td align="right">1</td>
+     <td align="right">1</td>
+    <td></td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+    <td></td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+    </tr>
+    <tr>
+     <td>BPix1+BPix3+BPix4</td>
+     <td align="right">1</td>
+     <td align="right">1</td>
+     <td align="right">1</td>
+     <td align="right">1</td>
+    <td></td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+    <td></td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+    </tr>
+    <tr>
+     <td>BPix1+BPix2+BPix4</td>
+     <td align="right">1</td>
+     <td align="right">1</td>
+     <td align="right">1</td>
+     <td align="right">1</td>
+    <td></td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+    <td></td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+    </tr>
+    <tr>
+     <td>BPix2+BPix3+FPix1_pos</td>
+     <td align="right">1</td>
+     <td align="right">1</td>
+     <td align="right">1</td>
+     <td align="right">1</td>
+    <td></td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+    <td></td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+    </tr>
+    <tr>
+     <td>BPix2+BPix3+FPix1_neg</td>
+     <td align="right">1</td>
+     <td align="right">1</td>
+     <td align="right">1</td>
+     <td align="right">1</td>
+    <td></td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+    <td></td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+    </tr>
+    <tr>
+     <td>BPix1+BPix2+FPix1_pos</td>
+     <td align="right">1</td>
+     <td align="right">1</td>
+     <td align="right">1</td>
+     <td align="right">1</td>
+    <td></td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+    <td></td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+    </tr>
+    <tr>
+     <td>BPix1+BPix2+FPix1_neg</td>
+     <td align="right">1</td>
+     <td align="right">1</td>
+     <td align="right">1</td>
+     <td align="right">1</td>
+    <td></td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+    <td></td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+    </tr>
+    <tr>
+     <td>BPix2+FPix1_pos+FPix2_pos</td>
+     <td align="right">1</td>
+     <td align="right">1</td>
+     <td align="right">1</td>
+     <td align="right">1</td>
+    <td></td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+    <td></td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+    </tr>
+    <tr>
+     <td>BPix2+FPix1_neg+FPix2_neg</td>
+     <td align="right">1</td>
+     <td align="right">1</td>
+     <td align="right">1</td>
+     <td align="right">1</td>
+    <td></td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+    <td></td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+    </tr>
+    <tr>
+     <td>BPix1+FPix1_pos+FPix2_pos</td>
+     <td align="right">0.9859</td>
+     <td align="right">0.9857</td>
+     <td align="right">0.9859</td>
+     <td align="right">0.9858</td>
+    <td></td>
+     <td align="right">0.0002396</td>
+     <td align="right">0.0002386</td>
+     <td align="right">0.0002394</td>
+     <td align="right">0.0002386</td>
+    <td></td>
+     <td align="right">0.01414</td>
+     <td align="right">0.01432</td>
+     <td align="right">0.01412</td>
+     <td align="right">0.0142</td>
+    </tr>
+    <tr>
+     <td>BPix1+FPix1_neg+FPix2_neg</td>
+     <td align="right">0.9896</td>
+     <td align="right">0.9896</td>
+     <td align="right">0.9896</td>
+     <td align="right">0.9898</td>
+    <td></td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+    <td></td>
+     <td align="right">0.01029</td>
+     <td align="right">0.01031</td>
+     <td align="right">0.01029</td>
+     <td align="right">0.01008</td>
+    </tr>
+    <tr>
+     <td>FPix1_pos+FPix2_pos+FPix3_pos</td>
+     <td align="right">0.899</td>
+     <td align="right">0.8983</td>
+     <td align="right">0.8991</td>
+     <td align="right">0.8984</td>
+    <td></td>
+     <td align="right">0.0004124</td>
+     <td align="right">0.0004141</td>
+     <td align="right">0.000412</td>
+     <td align="right">0.0004123</td>
+    <td></td>
+     <td align="right">0.09835</td>
+     <td align="right">0.09896</td>
+     <td align="right">0.09827</td>
+     <td align="right">0.09895</td>
+    </tr>
+    <tr>
+     <td>FPix1_neg+FPix2_neg+FPix3_neg</td>
+     <td align="right">0.9038</td>
+     <td align="right">0.9039</td>
+     <td align="right">0.9038</td>
+     <td align="right">0.9038</td>
+    <td></td>
+     <td align="right">0.0006288</td>
+     <td align="right">0.0006292</td>
+     <td align="right">0.0006287</td>
+     <td align="right">0.0006288</td>
+    <td></td>
+     <td align="right">0.09537</td>
+     <td align="right">0.09522</td>
+     <td align="right">0.09535</td>
+     <td align="right">0.09537</td>
+    </tr>
+    <tr>
+     <td>BPix1+FPix2_pos+FPix3_pos</td>
+     <td align="right">0.9899</td>
+     <td align="right">0.9902</td>
+     <td align="right">0.9899</td>
+     <td align="right">0.9902</td>
+    <td></td>
+     <td align="right">0.0005765</td>
+     <td align="right">0.0005774</td>
+     <td align="right">0.000577</td>
+     <td align="right">0.000577</td>
+    <td></td>
+     <td align="right">0.009801</td>
+     <td align="right">0.009527</td>
+     <td align="right">0.00981</td>
+     <td align="right">0.009521</td>
+    </tr>
+    <tr>
+     <td>BPix1+FPix2_neg+FPix3_neg</td>
+     <td align="right">0.995</td>
+     <td align="right">0.995</td>
+     <td align="right">0.995</td>
+     <td align="right">0.995</td>
+    <td></td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+    <td></td>
+     <td align="right">0.005004</td>
+     <td align="right">0.004988</td>
+     <td align="right">0.005</td>
+     <td align="right">0.004985</td>
+    </tr>
+    <tr>
+     <td>FPix2_pos+FPix3_pos+FPix4_pos</td>
+     <td align="right">0.6425</td>
+     <td align="right">0.6417</td>
+     <td align="right">0.6428</td>
+     <td align="right">0.643</td>
+    <td></td>
+     <td align="right">0.001794</td>
+     <td align="right">0.001794</td>
+     <td align="right">0.001792</td>
+     <td align="right">0.001793</td>
+    <td></td>
+     <td align="right">0.3537</td>
+     <td align="right">0.3544</td>
+     <td align="right">0.3533</td>
+     <td align="right">0.3532</td>
+    </tr>
+    <tr>
+     <td>FPix2_neg+FPix3_neg+FPix4_neg</td>
+     <td align="right">0.6478</td>
+     <td align="right">0.6478</td>
+     <td align="right">0.6482</td>
+     <td align="right">0.6474</td>
+    <td></td>
+     <td align="right">0.002763</td>
+     <td align="right">0.002766</td>
+     <td align="right">0.002761</td>
+     <td align="right">0.002772</td>
+    <td></td>
+     <td align="right">0.3479</td>
+     <td align="right">0.3479</td>
+     <td align="right">0.3475</td>
+     <td align="right">0.3483</td>
+    </tr>
+    <tr>
+     <td>FPix3_pos+FPix4_pos+FPix5_pos</td>
+     <td align="right">0.5032</td>
+     <td align="right">0.5041</td>
+     <td align="right">0.5035</td>
+     <td align="right">0.5042</td>
+    <td></td>
+     <td align="right">0.001676</td>
+     <td align="right">0.001676</td>
+     <td align="right">0.001675</td>
+     <td align="right">0.001672</td>
+    <td></td>
+     <td align="right">0.492</td>
+     <td align="right">0.4912</td>
+     <td align="right">0.4918</td>
+     <td align="right">0.4911</td>
+    </tr>
+    <tr>
+     <td>FPix3_neg+FPix4_neg+FPix5_neg</td>
+     <td align="right">0.5067</td>
+     <td align="right">0.507</td>
+     <td align="right">0.5068</td>
+     <td align="right">0.507</td>
+    <td></td>
+     <td align="right">0.001704</td>
+     <td align="right">0.001702</td>
+     <td align="right">0.001704</td>
+     <td align="right">0.001702</td>
+    <td></td>
+     <td align="right">0.4874</td>
+     <td align="right">0.4868</td>
+     <td align="right">0.4872</td>
+     <td align="right">0.4868</td>
+    </tr>
+    <tr>
+     <td>FPix4_pos+FPix5_pos+FPix6_pos</td>
+     <td align="right">0.4052</td>
+     <td align="right">0.4052</td>
+     <td align="right">0.4051</td>
+     <td align="right">0.405</td>
+    <td></td>
+     <td align="right">0.003719</td>
+     <td align="right">0.003719</td>
+     <td align="right">0.00372</td>
+     <td align="right">0.003723</td>
+    <td></td>
+     <td align="right">0.587</td>
+     <td align="right">0.587</td>
+     <td align="right">0.5871</td>
+     <td align="right">0.5872</td>
+    </tr>
+    <tr>
+     <td>FPix4_neg+FPix5_neg+FPix6_neg</td>
+     <td align="right">0.4021</td>
+     <td align="right">0.4017</td>
+     <td align="right">0.4021</td>
+     <td align="right">0.4022</td>
+    <td></td>
+     <td align="right">0.003801</td>
+     <td align="right">0.003797</td>
+     <td align="right">0.003801</td>
+     <td align="right">0.003802</td>
+    <td></td>
+     <td align="right">0.5913</td>
+     <td align="right">0.5919</td>
+     <td align="right">0.5913</td>
+     <td align="right">0.5914</td>
+    </tr>
+    <tr>
+     <td>FPix5_pos+FPix6_pos+FPix7_pos</td>
+     <td align="right">0.2812</td>
+     <td align="right">0.2812</td>
+     <td align="right">0.2811</td>
+     <td align="right">0.2812</td>
+    <td></td>
+     <td align="right">0.002692</td>
+     <td align="right">0.002693</td>
+     <td align="right">0.002826</td>
+     <td align="right">0.002692</td>
+    <td></td>
+     <td align="right">0.7102</td>
+     <td align="right">0.7102</td>
+     <td align="right">0.7103</td>
+     <td align="right">0.7102</td>
+    </tr>
+    <tr>
+     <td>FPix5_neg+FPix6_neg+FPix7_neg</td>
+     <td align="right">0.2858</td>
+     <td align="right">0.2863</td>
+     <td align="right">0.2858</td>
+     <td align="right">0.2859</td>
+    <td></td>
+     <td align="right">0.002859</td>
+     <td align="right">0.002863</td>
+     <td align="right">0.002859</td>
+     <td align="right">0.002859</td>
+    <td></td>
+     <td align="right">0.7057</td>
+     <td align="right">0.7053</td>
+     <td align="right">0.7056</td>
+     <td align="right">0.7057</td>
+    </tr>
+    <tr>
+     <td>FPix6_pos+FPix7_pos+FPix8_pos</td>
+     <td align="right">0.06376</td>
+     <td align="right">0.06375</td>
+     <td align="right">0.06376</td>
+     <td align="right">0.06375</td>
+    <td></td>
+     <td align="right">0.00211</td>
+     <td align="right">0.00211</td>
+     <td align="right">0.00211</td>
+     <td align="right">0.00211</td>
+    <td></td>
+     <td align="right">0.9233</td>
+     <td align="right">0.9233</td>
+     <td align="right">0.9233</td>
+     <td align="right">0.9233</td>
+    </tr>
+    <tr>
+     <td>FPix6_neg+FPix7_neg+FPix8_neg</td>
+     <td align="right">0.06494</td>
+     <td align="right">0.06493</td>
+     <td align="right">0.06494</td>
+     <td align="right">0.06493</td>
+    <td></td>
+     <td align="right">0.002022</td>
+     <td align="right">0.002022</td>
+     <td align="right">0.002022</td>
+     <td align="right">0.002022</td>
+    <td></td>
+     <td align="right">0.9236</td>
+     <td align="right">0.9236</td>
+     <td align="right">0.9236</td>
+     <td align="right">0.9236</td>
+    </tr>
+    <tr>
+     <td>Other/Unknown</td>
+     <td align="right">1</td>
+     <td align="right">1</td>
+     <td align="right">1</td>
+     <td align="right">1</td>
+    <td></td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+     <td align="right">0</td>
+    <td></td>
+     <td align="right">1.642e-05</td>
+     <td align="right">1.642e-05</td>
+     <td align="right">1.639e-05</td>
+     <td align="right">1.639e-05</td>
+    </tr>
+  </table>
+  A: CPU mkFit<br/>
+  B: Alpaka serial<br/>
+  C: CPU mkFit (LST on GPU)<br/>
+  D: Alpaka CUDA<br/>
+ </body>
+<html>
