@@ -51,7 +51,7 @@ small,.note{color:var(--dim);font-size:.85rem}
 .box.todo{border-left-color:#5b2a8c;background:#f4effa}
 p.plots{max-width:none}.eq{margin:.6em 0 .9em 1.5em;font-family:Georgia,"Times New Roman",serif;font-size:1.08em}.miss{color:#c00}</style></head>
 <body><header><h1>Simpler geometry cuts and updated DNNs in LST, notes</h1>
-<p class="ver">Version 3, 30 December 2026, for commit 49c33644d8abe08386a3edb5fd9c1bf594bed279.</p>
+<p class="ver">Version 4, 30 December 2026, for commit 49c33644d8abe08386a3edb5fd9c1bf594bed279.</p>
 <p>LST builds tracks step by step, from pairs of hits in one module (mini-doublets) over segments (two mini-doublets) to T3s, T4s and T5s with three, four and five layers. This PR replaces the geometry cuts in front of the DNNs, which had tuned limits for every combination of layers or bin of η, by three tests that are the same everywhere. The DNNs of the T3s and T5s get new inputs, and all of them are trained again.</p><p class="phone">On a narrow screen the tables scroll sideways.</p></header>
 <nav aria-label="Contents"><b>Contents</b><ol><li><a href="#what">What is measured where</a></li><li><a href="#result">Release and this PR</a></li><li><a href="#cuts">The cuts</a></li><li><a href="#t5">T3s, T5s and T4s in front of the DNNs</a></li><li><a href="#dnn">The DNNs and their training</a></li><li><a href="#worse">What gets worse</a></li><li><a href="#offline">Offline tracking</a></li><li><a href="#timing">Timing and memory</a></li><li><a href="#types">Results by type at the LST output</a></li><li><a href="#cpu">CPU time of the cuts and the DNNs</a></li><li><a href="#lowpt">Offline tracks below 0.9 GeV</a></li><li><a href="#tried">How the limits were chosen</a></li></ol></nav>
 <h2 id="what">1. What is measured where <a class="self" href="#what" aria-label="link to this section">#</a></h2>
@@ -241,7 +241,7 @@ p.plots{max-width:none}.eq{margin:.6em 0 .9em 1.5em;font-family:Georgia,"Times N
 <li><b>T5 DNN, 37 inputs instead of 35.</b> The new ones are the χ² of all five hits on one circle and on one line.</li>
 <li><b>T4 DNN, 32 inputs instead of 33.</b> The same inputs as the T5 DNN. There are 5 fewer because a T4 has one mini-doublet less (4 position inputs) and one radius less (two circles through three hits, not three). New are the χ² of the circle and of the line and the logarithm of both radii. They replace the ratio of the radii and the radii of two circle fits. With the same training this lets fewer fake T4s through, 12% instead of 15% in ttbar, and keeps the same true ones.</li>
 <li><b>Embeddings of T5s and pixel seeds.</b> They find duplicates by a small distance between two objects and are trained from random weights, with a script in place of the notebook. Two T5s that share a T3 are duplicates below a squared distance of 0.096 (0.25 in the release).</li>
-<li><b>Fewer inputs of the T3 DNN.</b> A T3 DNN without d<sub>xy</sub> and without the χ² of the best segment that continues the T3 inwards, with the T5 and T4 DNNs and the embeddings trained again behind it, was run through the full HLT on events not used for any training. All T3 building then takes 111 ms instead of 151 ms in QCD and 42 ms instead of 47 ms in ttbar. The displaced efficiency changes by −0.10 ± 0.12 points in ttbar, −0.03 ± 0.10 in QCD and −0.10 ± 0.20 for displaced muons, and there are 0.2 (ttbar) and 0.5 (QCD) fewer fakes per event. But displaced muons with at least 10 right hits lose 1.08 ± 0.22 points, 529 instead of 561 of 2959, so the two inputs stay.</li>
+<li><b>Fewer inputs of the T3 DNN.</b> A T3 DNN without d<sub>xy</sub> and without the χ² of the best segment that continues the T3 inwards, with the T5 and T4 DNNs and the embeddings trained again behind it, was run through the full HLT on events not used for any training. In a profile with two jobs on the machine all T3 building then takes 111 ms instead of 151 ms in QCD and 42 ms instead of 47 ms in ttbar. The displaced efficiency changes by −0.10 ± 0.12 points in ttbar, −0.03 ± 0.10 in QCD and −0.10 ± 0.20 for displaced muons, and there are 0.2 (ttbar) and 0.5 (QCD) fewer fakes per event. But displaced muons with at least 10 right hits lose 1.08 ± 0.22 points, 529 instead of 561 of 2959, so the two inputs stay.</li>
 <li><b>Behind the direction tests.</b> The T3 and T5 DNNs were trained before the two direction tests were added. Training all of them once more behind these tests gave the same efficiency within the errors and more fakes in QCD, so the T3 and T5 DNNs stay as they are. The cut on the T5 DNN is tighter now, and the T4 DNN was trained behind these tests when it got its new inputs. In every bin of pT and |η| half as many fake T5s pass as with the line test and the curvature test alone.</li>
 <li><b>Not trained again.</b> The DNN that links a pixel seed with a T3 or T5 (separate PR, <a href="https://github.com/SegmentLinking/cmssw/pull/311">#311</a>), the final track selection of the HLT and the offline track selection.</li></ul>
 <h2 id="worse">6. What gets worse <a class="self" href="#worse" aria-label="link to this section">#</a></h2>
@@ -488,33 +488,34 @@ p.plots{max-width:none}.eq{margin:.6em 0 .9em 1.5em;font-family:Georgia,"Times N
 <p>In QCD the gain for displaced particles comes from T5s and T4s, with 27% fewer fake T5s and T4s together. In ttbar the T5s lose 0.5 points and the T4s gain the same, so the sum hardly changes. The fake T4s go up by 0.4 per event in ttbar and down by 3.4 in QCD.</p>
 <p>Plots of <a href="../hlt_ttbar/index.html">ttbar</a> and <a href="../hlt_qcd/index.html">QCD</a>, with all types.</p>
 <h2 id="cpu">10. CPU time of the cuts and the DNNs <a class="self" href="#cpu" aria-label="link to this section">#</a></h2>
-<p>CPU menu of the HLT. The shares come from a profile of the running menu and are multiplied by the LST time of <a href="#timing">section 8</a>. "Cuts" are the geometry cuts of the type, "DNN" is the DNN together with the calculation of its inputs. The direction test of the T3s uses values that are also inputs of the T3 DNN, so it is counted there. The last two columns also contain the loops and the writing of the output.</p>
+<p>CPU menu of the HLT. The shares come from a profile of the running menu at full load, 16 jobs with 16 threads each on 192 hardware threads as in the timing runs, and are multiplied by the LST time of <a href="#timing">section 8</a>. "Cuts" are the geometry cuts of the type, "DNN" is the DNN together with the calculation of its inputs. The direction test of the T3s uses values that are also inputs of the T3 DNN, so it is counted there. The last two columns also contain the loops and the writing of the output.</p>
 <figure class="tab"><figcaption>LST time on the CPU by type [ms per event].</figcaption><div class="scroll" tabindex="0"><table class=""><thead><tr><th></th><th>cuts, release</th><th>cuts, this PR</th><th>DNN, release</th><th>DNN, this PR</th><th>all, release</th><th>all, this PR</th></tr></thead><tbody>
 <tr class="grp"><th colspan="7">ttbar</th></tr>
-<tr><th scope="row">T3</th><td>37</td><td>13</td><td>18</td><td>30</td><td>64</td><td>48</td></tr>
-<tr><th scope="row">T5</th><td>19</td><td>3.9</td><td>8.3</td><td>9.1</td><td>32</td><td>16</td></tr>
-<tr><th scope="row">T4</th><td>1.9</td><td>0.6</td><td>0.9</td><td>0.4</td><td>3.5</td><td>1.5</td></tr>
-<tr><th scope="row">pT5</th><td>4.4</td><td>4.5</td><td>0.3</td><td>0.4</td><td>5.5</td><td>5.6</td></tr>
-<tr><th scope="row">pT3</th><td>2.7</td><td>2.4</td><td>0.1</td><td>0.1</td><td>4.2</td><td>3.3</td></tr>
-<tr><th scope="row">sum of these types</th><td>66</td><td>24</td><td>28</td><td>40</td><td>110</td><td>75</td></tr>
-<tr><th scope="row">segments</th><td>86</td><td>94</td><td></td><td></td><td>102</td><td>106</td></tr>
-<tr><th scope="row">removal of duplicates</th><td></td><td></td><td></td><td></td><td>98</td><td>94</td></tr>
-<tr><th scope="row">hits, mini-doublets and the rest</th><td></td><td></td><td></td><td></td><td>91</td><td>90</td></tr>
+<tr><th scope="row">T3</th><td>35</td><td>13</td><td>22</td><td>35</td><td>66</td><td>54</td></tr>
+<tr><th scope="row">T5</th><td>19</td><td>4.4</td><td>9.8</td><td>9.7</td><td>34</td><td>18</td></tr>
+<tr><th scope="row">T4</th><td>2.2</td><td>0.4</td><td>0.8</td><td>0.5</td><td>3.6</td><td>1.4</td></tr>
+<tr><th scope="row">pT5</th><td>4.7</td><td>4.7</td><td>0.3</td><td>0.2</td><td>5.9</td><td>5.7</td></tr>
+<tr><th scope="row">pT3</th><td>3.0</td><td>2.3</td><td>0.1</td><td>0.1</td><td>4.4</td><td>3.4</td></tr>
+<tr><th scope="row">sum of these types</th><td>63</td><td>25</td><td>33</td><td>46</td><td>114</td><td>82</td></tr>
+<tr><th scope="row">segments</th><td>81</td><td>87</td><td></td><td></td><td>98</td><td>100</td></tr>
+<tr><th scope="row">removal of duplicates</th><td></td><td></td><td></td><td></td><td>91</td><td>86</td></tr>
+<tr><th scope="row">hits, mini-doublets and the rest</th><td></td><td></td><td></td><td></td><td>97</td><td>97</td></tr>
 <tr><th scope="row">LST</th><td></td><td></td><td></td><td></td><td>400</td><td>365</td></tr>
 <tr class="grp"><th colspan="7">QCD</th></tr>
-<tr><th scope="row">T3</th><td>134</td><td>35</td><td>74</td><td>106</td><td>228</td><td>151</td></tr>
-<tr><th scope="row">T5</th><td>636</td><td>61</td><td>170</td><td>58</td><td>890</td><td>136</td></tr>
-<tr><th scope="row">T4</th><td>64</td><td>3.9</td><td>26</td><td>2.7</td><td>94</td><td>7.8</td></tr>
-<tr><th scope="row">pT5</th><td>7.2</td><td>7.0</td><td>0.4</td><td>0.6</td><td>9.7</td><td>9.2</td></tr>
-<tr><th scope="row">pT3</th><td>20</td><td>8.7</td><td>0.1</td><td>0.3</td><td>23</td><td>11</td></tr>
-<tr><th scope="row">sum of these types</th><td>862</td><td>116</td><td>271</td><td>167</td><td>1244</td><td>314</td></tr>
-<tr><th scope="row">segments</th><td>146</td><td>157</td><td></td><td></td><td>173</td><td>177</td></tr>
-<tr><th scope="row">removal of duplicates</th><td></td><td></td><td></td><td></td><td>195</td><td>162</td></tr>
-<tr><th scope="row">hits, mini-doublets and the rest</th><td></td><td></td><td></td><td></td><td>159</td><td>142</td></tr>
+<tr><th scope="row">T3</th><td>126</td><td>34</td><td>85</td><td>121</td><td>242</td><td>169</td></tr>
+<tr><th scope="row">T5</th><td>599</td><td>63</td><td>199</td><td>61</td><td>891</td><td>142</td></tr>
+<tr><th scope="row">T4</th><td>64</td><td>4.1</td><td>27</td><td>3.8</td><td>97</td><td>8.9</td></tr>
+<tr><th scope="row">pT5</th><td>8.3</td><td>7.9</td><td>0.6</td><td>0.5</td><td>10</td><td>9.9</td></tr>
+<tr><th scope="row">pT3</th><td>21</td><td>9.4</td><td>0.1</td><td>0.2</td><td>24</td><td>12</td></tr>
+<tr><th scope="row">sum of these types</th><td>818</td><td>118</td><td>312</td><td>187</td><td>1265</td><td>341</td></tr>
+<tr><th scope="row">segments</th><td>134</td><td>141</td><td></td><td></td><td>161</td><td>161</td></tr>
+<tr><th scope="row">removal of duplicates</th><td></td><td></td><td></td><td></td><td>184</td><td>149</td></tr>
+<tr><th scope="row">hits, mini-doublets and the rest</th><td></td><td></td><td></td><td></td><td>160</td><td>144</td></tr>
 <tr><th scope="row">LST</th><td></td><td></td><td></td><td></td><td>1771</td><td>795</td></tr>
 </tbody></table></div></figure>
-<p>In QCD most of the gain comes from the cuts of the T5s, which take 61 ms instead of 636 ms. The DNNs of the T5s and T4s also take less time, because fewer fakes reach them. The direction test of the segments adds 9 to 11 ms.</p>
-<p>The T3 column "DNN" goes up from 18 to 30 ms in ttbar and from 74 to 106 ms in QCD, but the DNN itself does not take longer. It has 30 inputs instead of 14 and runs for 46% fewer T3s in ttbar and 60% fewer in QCD, which gives 17 ms instead of 18 ms in ttbar and 46 ms instead of 74 ms in QCD. The time that is added is the direction test of the T3s with most of the new inputs, 9 ms in ttbar and 23 ms in QCD, and one input, the χ² of the best segment that continues the T3 inwards, 4 ms in ttbar and 37 ms in QCD. The cuts of the T3s are much faster, so all T3 building takes 48 ms instead of 64 ms in ttbar and 151 ms instead of 228 ms in QCD.</p>
+<p>In QCD most of the gain comes from the cuts of the T5s, which take 63 ms instead of 599 ms. The DNNs of the T5s and T4s also take less time, because fewer fakes reach them. The direction test of the segments adds 6 to 7 ms.</p>
+<p>The T3 column "DNN" goes up from 22 to 35 ms in ttbar and from 85 to 121 ms in QCD, but the DNN itself does not take longer. It has 30 inputs instead of 14 and runs for 46% fewer T3s in ttbar and 60% fewer in QCD, which gives 20 ms instead of 22 ms in ttbar and 55 ms instead of 85 ms in QCD. The time that is added is the direction test of the T3s with most of the new inputs, 11 ms in ttbar and 29 ms in QCD, and one input, the χ² of the best segment that continues the T3 inwards, 4 ms in ttbar and 38 ms in QCD. The cuts of the T3s are much faster, so all T3 building takes 54 ms instead of 66 ms in ttbar and 169 ms instead of 242 ms in QCD.</p>
+<p>Version 3 and older of these notes had shares from a profile with only two jobs on the machine. There all T3 building took 48 ms instead of 64 ms in ttbar and 151 ms instead of 228 ms in QCD.</p>
 <h2 id="lowpt">11. Offline tracks below 0.9 GeV <a class="self" href="#lowpt" aria-label="link to this section">#</a></h2>
 <p>The offline tracking runs LST from 0.6 GeV, the HLT from 0.8 GeV. This is the efficiency of the offline tracks for particles with a simulated pT between 0.5 and 0.9 GeV, by vertex radius and by η. Same events as in <a href="#offline">section 7</a>. The error is from the spread of the files.</p>
 <figure class="tab"><figcaption>Offline generalTracks, efficiency [%] for simulated pT from 0.5 to 0.9 GeV.</figcaption><div class="scroll" tabindex="0"><table class=""><thead><tr><th></th><th>release</th><th>with this PR</th><th>change</th></tr></thead><tbody>
